@@ -302,11 +302,11 @@
     var navList = docs.map(function (d) {
       return '<li><a href="' + d.href + '">' + esc(d.nav) + '</a></li>';
     }).join('\n');
-    var firstChapter = docs[1] ? docs[1].href : docs[0].href;
+    // No "bodymatter" landmark on purpose: Apple Books, Kindle and Kobo open a
+    // book at that landmark, which would skip the title page.
     var navBody = '<nav epub:type="toc" id="toc">\n<h1>Contents</h1>\n<ol>\n' + navList + '\n</ol>\n</nav>\n' +
       '<nav epub:type="landmarks" id="landmarks" hidden="hidden">\n<h2>Landmarks</h2>\n<ol>\n' +
       '<li><a epub:type="titlepage" href="title.xhtml">Title Page</a></li>\n' +
-      '<li><a epub:type="bodymatter" href="' + firstChapter + '">Start of Content</a></li>\n' +
       '</ol>\n</nav>';
     var nav = xhtml('Contents', lang, rtl, navBody);
 

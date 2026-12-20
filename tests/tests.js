@@ -119,6 +119,7 @@
         has(f.opf, '<dc:description>A keeper, a kettle, and an extremely persistent gull.</dc:description>');
         has(f.nav, 'href="chapter001.xhtml"');
         has(f.nav, 'href="afterword.xhtml"');
+        hasNot(f.nav, 'bodymatter', 'books must open on the title page');
         return Promise.all([res.read('OEBPS/title.xhtml'), res.read('OEBPS/chapter001.xhtml'), res.read('OEBPS/afterword.xhtml')]);
       }).then(function (d) {
         has(d[0], '<h1 class="title">The Lighthouse Keeper\'s Tea</h1>');
