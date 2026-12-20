@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Convert AO3 HTML downloads into EPUB ebooks in your browser. Free, open source, and your files never leave your device.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#7a1f3d" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1b1517" media="(prefers-color-scheme: dark)">
+  <title>ReadShift: AO3 HTML to EPUB converter</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#convert">Skip to converter</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <h1>ReadShift</h1>
+      <p class="tagline">Turn an AO3 HTML download into an EPUB ebook, right in your browser.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="convert" class="card" aria-labelledby="convert-heading">
+      <h2 id="convert-heading" class="visually-hidden">Convert a file</h2>
+
+      <div class="dropzone" id="dropzone">
+        <input type="file" id="file-input" class="file-input" accept=".html,.htm,text/html" aria-describedby="drop-hint">
+        <label for="file-input" class="drop-label">
+          <svg class="drop-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5L13 3.5zM12 11l-4 4h2.5v4h3v-4H16l-4-4z"/></svg>
+          <span class="drop-title">Choose your AO3 <code>.html</code> file</span>
+          <span class="drop-hint" id="drop-hint">or drag and drop it here</span>
+        </label>
+      </div>
+
+      <p class="file-name" id="file-name" hidden></p>
+
+      <button type="button" class="btn btn-primary" id="convert-btn" disabled>Convert to EPUB</button>
+
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+
+      <div class="result" id="result" hidden>
+        <a class="btn btn-primary" id="download-link" href="#" download>Download EPUB</a>
+        <button type="button" class="btn btn-secondary" id="share-btn" hidden>Share or open in…</button>
+        <button type="button" class="btn btn-link" id="reset-btn">Convert another file</button>
+      </div>
+    </section>
+
+    <section class="info" aria-labelledby="howto-heading">
+      <h2 id="howto-heading">How to use it</h2>
+      <ol class="steps">
+        <li>On AO3, open the work you want and choose <strong>Download</strong>, then <strong>HTML</strong>. The download always contains the whole work.</li>
+        <li>Come back here and choose that file. On an iPhone or iPad it is usually in the Files app under <em>Downloads</em>. On Android, look in <em>Downloads</em>.</li>
+        <li>Tap <strong>Convert to EPUB</strong>. The ebook downloads straight away.</li>
+        <li>Open the EPUB in your reading app: Apple Books, Kobo, Calibre, Google Play Books, or most other readers. For Kindle, upload the EPUB with Amazon’s <em>Send to Kindle</em>.</li>
+      </ol>
+    </section>
+
+    <section class="info" aria-labelledby="privacy-heading">
+      <h2 id="privacy-heading">Your files stay on your device</h2>
+      <p>The conversion runs entirely in your browser. Your file is never uploaded, stored, or logged anywhere. The site has no analytics, no ads, no cookies and no trackers, and it blocks itself from making network requests while it works.</p>
+    </section>
+
+    <section class="info" aria-labelledby="notes-heading">
+      <h2 id="notes-heading">Good to know</h2>
+      <ul>
+        <li>Your EPUB includes the title, creators, tags, summary, notes and every chapter, with a table of contents. Formatting like italics, bold, blockquotes and scene breaks is kept.</li>
+        <li>Images that are hosted elsewhere on the web are not downloaded. They appear as a link labelled “[Image]” instead.</li>
+        <li>Work skins (custom styling) are not included, so your reader’s own font, size and theme settings always apply.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>ReadShift is an unofficial community tool.</strong> It is not affiliated with, endorsed by, or connected to the Archive of Our Own (AO3) or the Organization for Transformative Works (OTW).</p>
+      <p>Free and open source under the MIT License. <a href="https://github.com/lahoffman/readshift">Source code on GitHub</a>.</p>
+    </div>
+  </footer>
+
+  <script src="vendor/jszip.min.js"></script>
+  <script src="js/sanitize.js"></script>
+  <script src="js/parser.js"></script>
+  <script src="js/epub.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

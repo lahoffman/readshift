@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ReadShift sample check</title>
+  <style>body { font-family: system-ui, sans-serif; margin: 1.5rem; } pre { white-space: pre-wrap; }</style>
+</head>
+<body>
+  <h1>Convert a local sample</h1>
+  <p>Converts <code>samples/&lt;file&gt;</code> (gitignored) and, through <code>serve.py</code>, saves the EPUB to
+    <code>tests/out/</code>. Usage: <code>/tests/sample.html?file=my-download.html</code></p>
+  <pre id="out">Running…</pre>
+  <script src="../vendor/jszip.min.js"></script>
+  <script src="../js/sanitize.js"></script>
+  <script src="../js/parser.js"></script>
+  <script src="../js/epub.js"></script>
+  <script>
+    (function () {
+      var name = new URLSearchParams(location.search).get('file') || '';
+      var out = document.getElementById('out');
+      if (!/^[A-Za-z0-9._-]+\.html?$/.test(name)) { out.textContent = 'Pass ?file=<name>.html'; return; }
+      fetch('../samples/' + name).then(function (r) { return r.text(); })
+        .then(function (html) { return ReadShift.convert(html, { type: 'uint8array' }); })
+        .then(function (res) {
+          var w = res.work;
+          var summary = {
+            filename: res.filename, title: w.title, authors: w.authors, workUrl: w.workUrl,
+            language: w.language, languageCode: w.languageCode, ratings: w.ratings, warnings: w.warnings,
+            categories: w.categories, fandoms: w.fandoms, relationships: w.relationships,
+            characters: w.characters, additionalTags: w.additionalTags, series: w.series,
+            collections: w.collections, otherMeta: w.otherMeta, stats: w.stats, isComplete: w.isComplete,
+            hasSummary: !!w.summary, hasNotes: !!w.notes, hasEndNotes: !!w.endNotes,
+            chapters: w.chapters.map(function (c) {
+              return { heading: c.heading, summary: !!c.summary, notes: !!c.notes, endNotes: !!c.endNotes,
+                textLength: c.content.map(function (n) { return n.textContent; }).join('').length };
+            }),
+            warningsFound: res.warnings, images: res.imageCount, epubBytes: res.data.length
+          };
+          out.textContent = JSON.stringify(summary, null, 2);
+          var outName = name.replace(/\.html?$/, '') + '.epub';
+          return fetch('out/' + outName, { method: 'PUT', body: res.data }).catch(function () {});
+        })
+        .then(function () { document.title = 'DONE'; })
+        .catch(function (e) { out.textContent = 'ERROR: ' + e.message; document.title = 'DONE'; });
+    })();
+  </script>
+</body>
+</html>
